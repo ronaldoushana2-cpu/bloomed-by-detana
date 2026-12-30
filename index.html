@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloomed by Detana | Floral Boutique</title>
+<meta name="description" content="Beautiful custom bouquets made with love. Shop Bloomed by Detana.">
+<style>
+:root {
+  --pink:#e9b8c5;
+  --dark-pink:#bd8295;
+  --cream:#fffaf7;
+  --text:#493b3d;
+  --muted:#8b7779;
+  --white:#ffffff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--cream);
+  color:var(--text);
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+header {
+  background:rgba(255,250,247,.96);
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:1px solid #f1dfe3;
+}
+.logo {font-size:24px;color:#a66f80;font-style:italic}
+nav {display:flex;gap:22px;align-items:center}
+nav a {text-decoration:none;color:var(--text);font-size:14px}
+.cart-button,.primary-button {
+  border:0;
+  background:var(--dark-pink);
+  color:white;
+  padding:12px 19px;
+  border-radius:30px;
+}
+.hero {
+  min-height:570px;
+  display:flex;
+  align-items:center;
+  padding:70px 8%;
+  background:
+  linear-gradient(90deg,rgba(255,250,247,.94),rgba(255,250,247,.35)),
+  url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600')
+  center/cover;
+}
+.hero-content {max-width:540px}
+.eyebrow {
+  color:var(--dark-pink);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:12px;
+  margin-bottom:18px;
+}
+h1 {font-size:clamp(42px,7vw,72px);font-weight:normal;line-height:1.08}
+.hero p {font-family:Arial,sans-serif;color:#655658;line-height:1.8;margin:22px 0}
+section {padding:75px 7%}
+.section-heading {text-align:center;margin-bottom:38px}
+.section-heading h2 {font-size:38px;font-weight:normal}
+.section-heading p {font-family:Arial,sans-serif;color:var(--muted);margin-top:12px}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px;
+}
+.product-card {
+  background:white;
+  border:1px solid #f0e3e5;
+  border-radius:12px;
+  overflow:hidden;
+}
+.product-card img {
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  display:block;
+}
+.product-info {padding:19px}
+.product-info h3 {font-size:21px;font-weight:normal}
+.product-info p {
+  font:13px/1.6 Arial,sans-serif;
+  color:var(--muted);
+  margin:10px 0 16px;
+}
+.product-info button {width:100%}
+.primary-button:hover,.cart-button:hover {background:#a96f82}
+.price-note {
+  text-align:center;
+  font:13px Arial,sans-serif;
+  color:var(--muted);
+  margin-top:25px;
+}
+.custom-section {
+  background:#f8e9ed;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.custom-section img {
+  width:100%;
+  height:430px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.custom-copy h2 {font-size:42px;font-weight:normal;margin-bottom:18px}
+.custom-copy p {font:15px/1.8 Arial,sans-serif;color:#715e62;margin-bottom:22px}
+.pricing {background:white}
+.price-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  max-width:900px;
+  margin:auto;
+}
+.price-item {
+  padding:23px;
+  border:1px solid #efdee3;
+  border-radius:10px;
+  text-align:center;
+}
+.price-item h3 {font-weight:normal;font-size:21px}
+.price-item strong {display:block;color:#b47789;font-size:25px;margin:10px}
+.price-item p {font:13px Arial,sans-serif;color:var(--muted)}
+.addon-list {
+  max-width:850px;
+  margin:30px auto 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.addon {
+  display:flex;
+  justify-content:space-between;
+  padding:13px 15px;
+  background:#fff8f8;
+  border-radius:8px;
+  font:14px Arial,sans-serif;
+}
+.contact {text-align:center}
+.contact p {font:14px/1.8 Arial,sans-serif;color:var(--muted);margin-top:12px}
+footer {
+  padding:30px 6%;
+  text-align:center;
+  background:#f5e4e9;
+  color:#795c65;
+  font:13px Arial,sans-serif;
+}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(40,25,30,.55);
+  z-index:50;
+  padding:18px;
+  overflow-y:auto;
+}
+.modal-content {
+  background:var(--cream);
+  max-width:620px;
+  margin:30px auto;
+  padding:28px;
+  border-radius:14px;
+  position:relative;
+}
+.close {
+  position:absolute;
+  right:18px;
+  top:12px;
+  border:0;
+  background:none;
+  font-size:28px;
+  color:var(--text);
+}
+.modal h2 {font-weight:normal;font-size:30px;margin-bottom:20px}
+.field {margin:15px 0}
+.field label {display:block;font:13px Arial,sans-serif;margin-bottom:7px}
+.field input,.field select,.field textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #e4cfd5;
+  background:white;
+  border-radius:7px;
+}
+.field textarea {min-height:85px;resize:vertical}
+.option-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.option {
+  background:white;
+  border:1px solid #ead9de;
+  border-radius:7px;
+  padding:10px;
+  font:13px Arial,sans-serif;
+}
+.option label {display:flex;gap:8px;align-items:center}
+.option input {width:auto}
+.total {
+  background:#f5e4e9;
+  padding:17px;
+  border-radius:9px;
+  margin:20px 0;
+  display:flex;
+  justify-content:space-between;
+  font-size:20px;
+}
+.cart-line {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #eadde0;
+  padding:13px 0;
+  font:14px Arial,sans-serif;
+}
+.cart-line button {
+  border:0;
+  background:none;
+  color:#a45f73;
+}
+.empty {font:14px Arial,sans-serif;color:var(--muted);padding:20px 0}
+.note {font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+@media(max-width:850px) {
+  .products {grid-template-columns:repeat(2,1fr)}
+  .custom-section {grid-template-columns:1fr}
+  .custom-section img {height:300px}
+}
+@media(max-width:520px) {
+  header {padding:15px 4%}
+  .logo {font-size:19px}
+  nav {gap:10px}
+  nav a {font-size:12px}
+  .cart-button {padding:9px 12px;font-size:12px}
+  .hero {min-height:480px;padding:55px 7%}
+  section {padding:55px 5%}
+  .products {gap:12px}
+  .product-card img {height:190px}
+  .product-info {padding:12px}
+  .product-info h3 {font-size:17px}
+  .product-info p {font-size:12px}
+  .price-grid {grid-template-columns:repeat(2,1fr)}
+  .addon-list {grid-template-columns:1fr}
+  .section-heading h2 {font-size:31px}
+  .custom-copy h2 {font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Bloomed by Detana</div>
+  <nav>
+    <a href="#bouquets">Bouquets</a>
+    <a href="#custom">Custom</a>
+    <button class="cart-button" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Made with love, just for you</div>
+      <h1>Flowers that make every moment bloom.</h1>
+      <p>Thoughtfully designed bouquets for birthdays, celebrations, special occasions, and all the little moments worth celebrating.</p>
+      <a href="#bouquets"><button class="primary-button">Shop bouquets</button></a>
+    </div>
+  </section>
+
+  <section id="bouquets">
+    <div class="section-heading">
+      <div class="eyebrow">Our collection</div>
+      <h2>Find your perfect bouquet</h2>
+      <p>Beautiful arrangements made to brighten someone's day.</p>
+    </div>
+    <div class="products" id="productGrid"></div>
+    <p class="price-note">Choose your bouquet size and personalize your arrangement.</p>
+  </section>
+
+  <section class="custom-section" id="custom">
+    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=1000" alt="Beautiful custom floral arrangement">
+    <div class="custom-copy">
+      <div class="eyebrow">Made just for you</div>
+      <h2>Your vision, our creation.</h2>
+      <p>Have a specific color, flower, or design in mind? Tell us what you're imagining. We love bringing custom bouquet ideas to life.</p>
+      <button class="primary-button" onclick="openCustom()">Request a custom bouquet</button>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="section-heading">
+      <div class="eyebrow">The details</div>
+      <h2>Bouquet sizes & pricing</h2>
+      <p>Every bouquet is made with care and attention to detail.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-item"><h3>Mini</h3><strong>$30</strong><p>5–10 flowers</p></div>
+      <div class="price-item"><h3>Small</h3><strong>$40</strong><p>10–15 flowers</p></div>
+      <div class="price-item"><h3>Medium</h3><strong>$60</strong><p>15–25 flowers</p></div>
+      <div class="price-item"><h3>Large</h3><strong>$85</strong><p>25–35 flowers</p></div>
+      <div class="price-item"><h3>Extra Large</h3><strong>$120</strong><p>25–35 flowers</p></div>
+      <div class="price-item"><h3>Luxury</h3><strong>$150+</strong><p>50+ flowers</p></div>
+    </div>
+
+    <div class="section-heading" style="margin-top:55px">
+      <h2>Make it extra special</h2>
+      <p>Optional bouquet add-ons</p>
+    </div>
+    <div class="addon-list">
+      <div class="addon"><span>Glitter roses</span><strong>$5–$15</strong></div>
+      <div class="addon"><span>Pearl decorations</span><strong>$5</strong></div>
+      <div class="addon"><span>Rhinestones</span><strong>$5</strong></div>
+      <div class="addon"><span>Butterflies</span><strong>$3 each</strong></div>
+      <div class="addon"><span>Mini crown</span><strong>$5</strong></div>
+      <div class="addon"><span>Large crown</span><strong>$10</strong></div>
+      <div class="addon"><span>Extra bows</span><strong>$4</strong></div>
+      <div class="addon"><span>Personalized lettering</span><strong>$10</strong></div>
+      <div class="addon"><span>Baby's breath</span><strong>$10</strong></div>
+      <div class="addon"><span>Small teddy bear</span><strong>$10</strong></div>
+      <div class="addon"><span>Big teddy bear</span><strong>$25</strong></div>
+      <div class="addon"><span>Chocolates</span><strong>$15</strong></div>
+      <div class="addon"><span>Balloon</span><strong>$5</strong></div>
+      <div class="addon"><span>Dior / LV / Chanel wrap designs</span><strong>$5+</strong></div>
+    </div>
+    <p class="price-note">Wrap colors are available in your choice of color at no extra charge. Luxury bouquets and certain add-ons may require a custom quote.</p>
+  </section>
+
+  <section class="contact">
+    <div class="eyebrow">Bloomed with love</div>
+    <h2 style="font-weight:normal;font-size:36px">Thank you for supporting our little flower shop.</h2>
+    <p>Every bouquet is an opportunity to make someone feel special.</p>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Bloomed by Detana. All rights reserved.
+</footer>
+
+<!-- Bouquet customization window -->
+<div class="modal" id="bouquetModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('bouquetModal')">&times;</button>
+    <h2 id="modalTitle">Customize your bouquet</h2>
+    <div class="field">
+      <label for="size">Choose bouquet size</label>
+      <select id="size" onchange="updateTotal()">
+        <option value="30">Mini — $30</option>
+        <option value="40">Small — $40</option>
+        <option value="60" selected>Medium — $60</option>
+        <option value="85">Large — $85</option>
+        <option value="120">Extra Large — $120</option>
+        <option value="150">Luxury — $150 starting price</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="wrapColor">Wrap color (free)</label>
+      <select id="wrapColor">
+        <option>Pink</option><option>Red</option><option>Yellow</option>
+        <option>Blue</option><option>White</option><option>Black</option>
+        <option>Other color — describe below</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="wrapDesign">Wrap design</label>
+      <select id="wrapDesign" onchange="updateTotal()">
+        <option value="0">Plain wrap — free</option>
+        <option value="5">Dior style — from $5</option>
+        <option value="5">LV style — from $5</option>
+        <option value="5">Chanel style — from $5</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Choose your add-ons</label>
+      <div class="option-list" id="addonOptions"></div>
+    </div>
+    <div class="field">
+      <label for="butterflyQty">Number of butterflies ($3 each)</label>
+      <input type="number" id="butterflyQty" min="0" max="30" value="0" oninput="updateTotal()">
+    </div>
+    <div class="field">
+      <label for="notes">Special instructions or flower preferences</label>
+      <textarea id="notes" placeholder="Tell us about your bouquet..."></textarea>
+    </div>
+    <div class="total"><span>Estimated total</span><strong id="estimatedTotal">$60</strong></div>
+    <p class="note">This is an estimate. Luxury bouquets, glitter roses, and some custom designs may need a confirmed quote before payment.</p>
+    <button class="primary-button" style="width:100%;margin-top:16px" onclick="addToCart()">Add to cart</button>
+  </div>
+</div>
+
+<!-- Shopping cart -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('cartModal')">&times;</button>
+    <h2>Your shopping bag</h2>
+    <div id="cartItems"></div>
+    <div class="total"><span>Estimated total</span><strong id="cartTotal">$0</strong></div>
+    <p class="note">Checkout and online payments will be connected after the store's order and payment system is set up.</p>
+    <button class="primary-button" style="width:100%;margin-top:18px" onclick="openCheckout()">Continue to order details</button>
+  </div>
+</div>
+
+<!-- Customer order details -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('checkoutModal')">&times;</button>
+    <h2>Order details</h2>
+    <form onsubmit="submitOrder(event)">
+      <div class="field"><label for="customerName">Full name</label><input id="customerName" required></div>
+      <div class="field"><label for="customerEmail">Email address</label><input id="customerEmail" type="email" required></div>
+      <div class="field"><label for="customerPhone">Phone number</label><input id="customerPhone" type="tel" required></div>
+      <div class="field"><label for="neededDate">Date needed</label><input id="neededDate" type="date" required></div>
+      <div class="field"><label for="deliveryChoice">Pickup or delivery</label>
+        <select id="deliveryChoice"><option>Pickup</option><option>Delivery — confirm availability and fee</option></select>
+      </div>
+      <div class="field"><label for="orderNotes">Additional details</label><textarea id="orderNotes" placeholder="Anything else we should know?"></textarea></div>
+      <p class="note">This form is a front-end preview. It does not send an order or collect payment yet.</p>
+      <button class="primary-button" type="submit" style="width:100%;margin-top:18px">Review order</button>
+    </form>
+  </div>
+</div>
+
+<!-- Custom bouquet request -->
+<div class="modal" id="customModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('customModal')">&times;</button>
+    <h2>Custom bouquet request</h2>
+    <form onsubmit="submitCustom(event)">
+      <div class="field"><label for="customName">Your name</label><input id="customName" required></div>
+      <div class="field"><label for="customEmail">Email</label><input id="customEmail" type="email" required></div>
+      <div class="field"><label for="customPhone">Phone number</label><input id="customPhone" type="tel" required></div>
+      <div class="field"><label for="customBudget">Your budget</label>
+        <select id="customBudget"><option>Under $50</option><option>$50–$75</option><option>$75–$100</option><option>$100–$150</option><option>$150+</option></select>
+      </div>
+      <div class="field"><label for="customDescription">Describe your dream bouquet</label><textarea id="customDescription" required placeholder="Colors, flowers, size, occasion, and any special details..."></textarea></div>
+      <button class="primary-button" style="width:100%" type="submit">Prepare request</button>
+      <p class="note" style="margin-top:12px">This request form is a preview and is not connected to email or order storage yet.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id:1,
+    name:"Blush Romance",
+    desc:"Blush pink roses and creamy white blooms.",
+    img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=700"
+  },
+  {
+    id:2,
+    name:"Sunday Sunshine",
+    desc:"Soft peach, pastel yellow and white flowers.",
+    img:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=700"
+  },
+  {
+    id:3,
+    name:"Pretty in Pastel",
+    desc:"Dreamy pink, lavender and creamy white flowers.",
+    img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700"
+  },
+  {
+    id:4,
+    name:"The Sweetheart",
+    desc:"Romantic pink and white roses, arranged with love.",
+    img:"https://images.unsplash.com/photo-1520763185298-1b434c919102?w=700"
+  }
+];
+
+const addons = [
+  {name:"Pearl decorations",price:5},
+  {name:"Rhinestones",price:5},
+  {name:"Mini crown",price:5},
+  {name:"Large crown",price:10},
+  {name:"Extra bows",price:4},
+  {name:"Personalized lettering",price:10},
+  {name:"Baby's breath",price:10},
+  {name:"Small teddy bear",price:10},
+  {name:"Big teddy bear",price:25},
+  {name:"Chocolates",price:15},
+  {name:"Balloon",price:5}
+];
+
+let selectedProduct = null;
+let cart = [];
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("productGrid").innerHTML = products.map(product => `
+  <article class="product-card">
+    <img src="${product.img}" alt="${product.name}" loading="lazy">
+    <div class="product-info">
+      <h3>${product.name}</h3>
+      <p>${product.desc}</p>
+      <button class="primary-button" onclick="openBouquet(${product.id})">Customize bouquet</button>
+    </div>
+  </article>
+`).join("");
+
+document.getElementById("addonOptions").innerHTML = addons.map((addon,index) => `
+  <div class="option">
+    <label>
+      <input type="checkbox" class="addon-check" data-index="${index}" onchange="updateTotal()">
+      <span>${addon.name} — $${addon.price}</span>
+    </label>
+  </div>
+`).join("");
+
+function openBouquet(id) {
+  selectedProduct = products.find(product => product.id === id);
+  document.getElementById("modalTitle").textContent = selectedProduct.name;
+  document.getElementById("size").value = "60";
+  document.getElementById("wrapColor").value = "Pink";
+  document.getElementById("wrapDesign").value = "0";
+  document.getElementById("butterflyQty").value = "0";
+  document.getElementById("notes").value = "";
+  document.querySelectorAll(".addon-check").forEach(box => box.checked = false);
+  updateTotal();
+  openModal("bouquetModal");
+}
+
+function updateTotal() {
+  let total = Number(document.getElementById("size").value);
+  total += Number(document.getElementById("wrapDesign").value);
+  total += Math.max(0,Number(document.getElementById("butterflyQty").value) || 0) * 3;
+  document.querySelectorAll(".addon-check:checked").forEach(box => {
+    total += addons[Number(box.dataset.index)].price;
+  });
+  document.getElementById("estimatedTotal").textContent = "$" + total;
+  return total;
+}
+
+function addToCart() {
+  if (!selectedProduct) return;
+  const selectedAddons = [...document.querySelectorAll(".addon-check:checked")]
+    .map(box => addons[Number(box.dataset.index)].name);
+  const butterflies = Math.max(0,Number(document.getElementById("butterflyQty").value) || 0);
+  if (butterflies > 0) selectedAddons.push(butterflies + " butterflies");
+  const design = document.getElementById("wrapDesign");
+  cart.push({
+    name:selectedProduct.name,
+    size:document.getElementById("size").selectedOptions[0].text,
+    color:document.getElementById("wrapColor").value,
+    wrap:design.selectedOptions[0].text,
+    addons:selectedAddons,
+    notes:document.getElementById("notes").value,
+    price:updateTotal()
+  });
+  updateCart();
+  closeModal("bouquetModal");
+  openCart();
+}
+
+function updateCart() {
+  document.getElementById("cartCount").textContent = cart.length;
+  document.getElementById("cartTotal").textContent = "$" + cart.reduce((sum,item) => sum + item.price,0);
+  const container = document.getElementById("cartItems");
+  if (!cart.length) {
+    container.innerHTML = '<p class="empty">Your cart is empty. Find a bouquet you love!</p>';
+    return;
+  }
+  container.innerHTML = cart.map((item,index) => `
+    <div class="cart-line">
+      <div>
+        <strong>${item.name}</strong><br>
+        ${item.size}<br>
+        <span style="color:#8b7779">${item.color} wrap · ${item.addons.join(", ") || "No add-ons"}</span>
+      </div>
+      <div>
+        <strong>$${item.price}</strong><br>
+        <button onclick="removeItem(${index})">Remove</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function removeItem(index) {
+  cart.splice(index,1);
+  updateCart();
+}
+
+function openCheckout() {
+  if (!cart.length) {
+    alert("Your cart is empty. Add a bouquet first.");
+    return;
+  }
+  closeModal("cartModal");
+  openModal("checkoutModal");
+}
+
+function submitOrder(event) {
+  event.preventDefault();
+  alert("This is a website preview. Your order form is not connected to the shop yet. We will set up secure order submission and payment next.");
+}
+
+function submitCustom(event) {
+  event.preventDefault();
+  alert("This is a website preview. Your custom request form is not connected to the shop yet. We will connect it to the owner's order dashboard next.");
+}
+
+function openCustom() {
+  openModal("customModal");
+}
+
+function openCart() {
+  updateCart();
+  openModal("cartModal");
+}
+
+function openModal(id) {
+  document.getElementById(id).style.display = "block";
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+  document.body.style.overflow = "";
+}
+
+window.addEventListener("click",event => {
+  if (event.target.classList.contains("modal")) {
+    event.target.style.display = "none";
+    document.body.style.overflow = "";
+  }
+});
+
+updateCart();
+</script>
+</body>
+</html>
